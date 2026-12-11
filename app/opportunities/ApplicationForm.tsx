@@ -17,7 +17,7 @@ const CLOUDINARY_CLOUD = 're6qusuq';
 const CLOUDINARY_PRESET = 'wah_apply';
 
 const WHATSAPP_RECRUITING = '526611307787';
-const CANDIDATE_PORTAL = 'https://apply.workathomesolutions.tech/';
+const CANDIDATE_PORTAL = 'https://apply.workathomecc.com/';
 
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // Cloudinary free tier caps images at 10MB
 

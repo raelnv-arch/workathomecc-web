@@ -75,7 +75,7 @@ export default function TechnologyPage() {
             <div className="foot-links foot-col"><a href="/#services">Services</a><a href="/opportunities">Careers</a><a href="/privacy">Privacy notice</a></div>
             <SocialLinks />
           </div>
-          <div className="foot-base"><span>© 2026 WORK AT HOME CALL CENTER</span><span>OPERATIONAL EXCELLENCE, DELIVERED REMOTELY</span></div>
+          <div className="foot-base"><span>© 2027 WORK AT HOME CALL CENTER</span><span>OPERATIONAL EXCELLENCE, DELIVERED REMOTELY</span></div>
         </div>
       </footer>
     </div>

@@ -27,7 +27,8 @@ a.card:hover { border-color: var(--mist); transform: translateY(-2px); }
 .app h2 { font-family: var(--disp); font-weight: 900; font-size: clamp(31px, 3.3vw, 42px); line-height: 1.06; letter-spacing: -.02em; margin: 18px 0 12px; }
 .line { font-size: 18px; color: var(--soft); margin-bottom: 22px; }
 .points { list-style: none; }
-.points li { border-top: 1px solid var(--line); padding: 14px 0; font-weight: 700; font-size: 17px; line-height: 1.4; }
+.points li { display: flex; align-items: flex-start; gap: 13px; border-top: 1px solid var(--line); padding: 14px 0; font-weight: 700; font-size: 17px; line-height: 1.4; }
+.points li::before { content: ''; flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--signal) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23060D1C' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='19 7 10 16.5 5 11.5'/></svg>") center / 14px no-repeat; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 12px; }
 .light :global(.btn-ghost) { color: var(--ink); border-color: rgba(12, 24, 48, .4); }
 .light :global(.btn-ghost):hover { border-color: var(--ink); }

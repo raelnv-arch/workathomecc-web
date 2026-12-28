@@ -23,6 +23,7 @@ export type SoftwareApp = {
   line: string;
   points: string[];
   film: Clip;
+  /* Optional second video, shown as a small picture under the first */
   tour?: Clip;
   /* null = the demo is not online yet; the page then says "Demo coming soon" */
   demo: string | null;
@@ -42,12 +43,6 @@ export const apps: SoftwareApp[] = [
       poster: '/software/focus-portal-film.jpg',
       length: '1:04',
       label: 'Play the Focus Portal video, 1 minute',
-    },
-    tour: {
-      src: '/software/focus-portal-tour.mp4',
-      poster: '/software/focus-portal-tour.jpg',
-      length: '1:24',
-      label: 'Play the full Focus Portal tour, 1 minute 24 seconds',
     },
     demo: null,
   },

@@ -12,6 +12,8 @@ export default function AppSection({ app, light, flip }: { app: SoftwareApp; lig
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const clip = playing === 'tour' && app.tour ? app.tour : app.film;
+  /* The small picture under the video offers the one that is not up there */
+  const other = playing === 'tour' ? app.film : app.tour;
 
   useEffect(() => {
     if (!playing) return;
@@ -35,26 +37,42 @@ export default function AppSection({ app, light, flip }: { app: SoftwareApp; lig
   return (
     <section id={app.id} className={`${styles.app} ${light ? styles.light : styles.dark}`} aria-labelledby={`${app.id}-heading`}>
       <div className={`wrap ${styles.appGrid} ${flip ? styles.flip : ''}`}>
-        <div ref={boxRef} className={styles.video}>
-          {playing ? (
-            <video
-              key={clip.src}
-              ref={videoRef}
-              data-software-video
-              src={clip.src}
-              poster={clip.poster}
-              aria-label={`${app.name} ${playing === 'tour' ? 'tour' : 'video'}`}
-              controls playsInline
-              onPlay={stopOthers}
-              onEnded={() => setPlaying(null)}
-            />
-          ) : (
-            <button type="button" className={styles.cover} style={{ backgroundImage: `url(${app.film.poster})` }}
-              onClick={() => setPlaying('film')} aria-label={app.film.label}>
-              <span className={styles.play} aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+        <div>
+          <div ref={boxRef} className={styles.video}>
+            {playing ? (
+              <video
+                key={clip.src}
+                ref={videoRef}
+                data-software-video
+                src={clip.src}
+                poster={clip.poster}
+                aria-label={`${app.name} ${playing === 'tour' ? 'tour' : 'video'}`}
+                controls playsInline
+                onPlay={stopOthers}
+                onEnded={() => setPlaying(null)}
+              />
+            ) : (
+              <button type="button" className={styles.cover} style={{ backgroundImage: `url(${app.film.poster})` }}
+                onClick={() => setPlaying('film')} aria-label={app.film.label}>
+                <span className={styles.play} aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                </span>
+                <span className={styles.length} aria-hidden="true">{app.film.length}</span>
+              </button>
+            )}
+          </div>
+          {other && (
+            <button type="button" className={styles.second}
+              onClick={() => setPlaying(playing === 'tour' ? 'film' : 'tour')}>
+              <span className={styles.secondPicture} style={{ backgroundImage: `url(${other.poster})` }} aria-hidden="true">
+                <span className={styles.secondPlay}>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                </span>
               </span>
-              <span className={styles.length} aria-hidden="true">{app.film.length}</span>
+              <span className={styles.secondText}>
+                <strong>{playing === 'tour' ? 'Watch the short video' : 'Take the full tour'}</strong>
+                <span>{other.length}</span>
+              </span>
             </button>
           )}
         </div>
@@ -70,11 +88,6 @@ export default function AppSection({ app, light, flip }: { app: SoftwareApp; lig
                 aria-label={`Try the ${app.name} demo (opens in a new tab)`}>
                 Try the demo <span aria-hidden="true">↗</span>
               </a>
-            )}
-            {app.tour && (
-              <button type="button" className="btn btn-ghost" onClick={() => setPlaying(playing === 'tour' ? 'film' : 'tour')}>
-                {playing === 'tour' ? 'Watch the short video' : 'Take the full tour'}
-              </button>
             )}
             {!app.demo && <span className={styles.soon}>Demo coming soon</span>}
           </div>

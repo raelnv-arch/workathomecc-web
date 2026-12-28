@@ -437,6 +437,27 @@ html { scroll-behavior: smooth; }
 }
 .titlecard b { color: var(--paper); font-weight: 500; }
 
+/* ---------- Technology ---------- */
+.tech { background: radial-gradient(ellipse at 82% 30%, rgba(15, 52, 108, .5), transparent 60%), var(--night); padding: clamp(80px, 10vw, 132px) 0; }
+.tech .eyebrow { color: var(--mist); margin-bottom: 26px; }
+.tech-top { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(40px, 6vw, 84px); align-items: center; }
+.tech-head { font-family: var(--disp); font-weight: 900; font-size: clamp(30px, 3.6vw, 50px); line-height: 1.06; letter-spacing: -.02em; text-wrap: balance; }
+.tech-intro { color: var(--mist); font-size: 17px; max-width: 46ch; margin: 22px 0 30px; }
+/* Two overlapping screens: the height comes from the padding, so both can lean */
+.tech-shots { position: relative; display: block; padding-bottom: 81%; }
+.tech-shots img {
+  position: absolute; width: 76%; height: auto; border-radius: 10px; border: 1px solid rgba(143, 161, 191, .3);
+  box-shadow: 0 34px 70px -24px rgba(0, 0, 0, .8); transition: transform .6s var(--ease);
+}
+.tech-shots img:first-child { right: 0; top: 2%; transform: rotate(3deg); }
+.tech-shots img:last-child { left: 0; bottom: 3%; transform: rotate(-3deg); }
+.tech-shots:hover img:first-child { transform: rotate(1.5deg) translate(6px, -8px); }
+.tech-shots:hover img:last-child { transform: rotate(-1.5deg) translate(-6px, 8px); }
+.tech-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3.4vw, 48px); margin-top: clamp(48px, 6vw, 80px); }
+.tech-why > div { border-top: 1px solid rgba(143, 161, 191, .35); padding-top: 22px; }
+.tech-why h3 { font-family: var(--disp); font-weight: 800; font-size: clamp(20px, 1.8vw, 24px); letter-spacing: -.01em; line-height: 1.2; margin-bottom: 10px; }
+.tech-why p { color: var(--mist); font-size: 15.5px; max-width: 40ch; }
+
 /* ---------- Team ---------- */
 .team { background: var(--paper); color: var(--ink); padding: clamp(90px, 11vw, 150px) 0; }
 .team .eyebrow { color: var(--mist-ink); margin-bottom: 30px; }
@@ -772,7 +793,7 @@ html { scroll-behavior: smooth; }
   .proof-grid { grid-template-columns: 1fr 1fr; }
   .stat { border-left: none; border-top: 1px solid var(--hair-l); }
   .stat:nth-child(-n+2) { border-top: none; }
-  .split, .stage-grid, .contact-split, .focus-grid { grid-template-columns: 1fr; }
+  .split, .stage-grid, .contact-split, .focus-grid, .tech-top, .tech-why { grid-template-columns: 1fr; }
   .svc-layout { grid-template-columns: 1fr; gap: 40px; }
   .svc-grid { grid-template-columns: 1fr; }
   .svc { border-left: none; border-top: 1px solid var(--hair-l); min-height: 0; }
@@ -790,6 +811,11 @@ html { scroll-behavior: smooth; }
 }
 @media (min-width: 921px) {
   .nav-burger { display: none; }
+}
+/* Small laptops: six links and the button have to share the row with the logo */
+@media (min-width: 921px) and (max-width: 1160px) {
+  .nav-links { gap: 15px; font-size: 10.5px; letter-spacing: .06em; }
+  .nav-links .btn { padding: 10px 14px; white-space: nowrap; }
 }
 
 /* ---------- Reduced motion: honor silently ---------- */

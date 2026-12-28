@@ -68,6 +68,7 @@ export default function OpportunitiesPage() {
             <a href="/#about">About</a>
             <a href="/#focus">Focus</a>
             <a href="/#services">Services</a>
+            <a href="/technology">Technology</a>
             <a href="/#team">Team</a>
             <a href="/opportunities" className="active" aria-current="page">Opportunities</a>
             <a href="/#contact" className="btn btn-signal">Partner With Us</a>
@@ -93,6 +94,7 @@ export default function OpportunitiesPage() {
                 <a href="/#about" onClick={closeMenu}>About</a>
                 <a href="/#focus" onClick={closeMenu}>Focus</a>
                 <a href="/#services" onClick={closeMenu}>Services</a>
+                <a href="/technology" onClick={closeMenu}>Technology</a>
                 <a href="/#team" onClick={closeMenu}>Team</a>
                 <a href="/opportunities" className="active" aria-current="page" onClick={closeMenu}>Opportunities</a>
                 <a href="/#contact" onClick={closeMenu} className="btn btn-signal">Partner With Us</a>
@@ -198,6 +200,7 @@ export default function OpportunitiesPage() {
             <div className="foot-links foot-col">
               <a href="/#services">Services</a>
               <a href="/#focus">Focus Portal</a>
+              <a href="/technology">Technology</a>
               <a href="/opportunities">Careers</a>
             </div>
             <SocialLinks />

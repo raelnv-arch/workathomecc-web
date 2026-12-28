@@ -26,10 +26,11 @@ export default function HomePage() {
   useEffect(() => {
     const nav = navRef.current;
     if (!nav) return;
-    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('.nav-links a[href^="#"]:not(.btn)'));
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('.nav-links a[href^="#"]:not(.btn), .nav-links a[href="/technology"]'));
     const map = new Map<Element, HTMLAnchorElement>();
     links.forEach((a) => {
-      const el = document.querySelector(a.getAttribute('href')!);
+      /* The Technology link opens its own page, but this page has a part about it too */
+      const el = document.querySelector(a.getAttribute('href')!.replace('/', '#'));
       if (el) map.set(el, a);
     });
     if (!map.size) return;
@@ -282,6 +283,7 @@ export default function HomePage() {
             <a href="#about">About</a>
             <a href="#focus">Focus</a>
             <a href="#services">Services</a>
+            <a href="/technology">Technology</a>
             <a href="#team">Team</a>
             <a href="/opportunities">Opportunities</a>
             <a href="#contact" className="btn btn-signal">Partner With Us</a>
@@ -307,6 +309,7 @@ export default function HomePage() {
                 <a href="#about" onClick={closeMenu}>About</a>
                 <a href="#focus" onClick={closeMenu}>Focus</a>
                 <a href="#services" onClick={closeMenu}>Services</a>
+                <a href="/technology" onClick={closeMenu}>Technology</a>
                 <a href="#team" onClick={closeMenu}>Team</a>
                 <a href="/opportunities" onClick={closeMenu}>Opportunities</a>
                 <a href="#contact" onClick={closeMenu} className="btn btn-signal">Partner With Us</a>
@@ -504,6 +507,38 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Technology: why our own software matters to clients */}
+      <section id="technology" className="tech grain" aria-labelledby="technology-heading">
+        <div className="wrap">
+          <div className="tech-top">
+            <div className="rv">
+              <p className="eyebrow">Our technology</p>
+              <h2 id="technology-heading" className="tech-head">Better tools make a better place to work.</h2>
+              <p className="tech-intro">Our proprietary software suite is tailor-made for our teams. It helps our people do their best work, and it shows you how that work is going.</p>
+              <a className="btn btn-signal" href="/technology">See our software</a>
+            </div>
+            <a className="tech-shots rv rv2" href="/technology" aria-label="See our software: Focus Portal and VibeCheck QA">
+              <img src="/software/vibecheck-qa-card.jpg" width="1280" height="720" alt="" loading="lazy" />
+              <img src="/software/focus-portal-card.jpg" width="1280" height="720" alt="" loading="lazy" />
+            </a>
+          </div>
+          <div className="tech-why">
+            <div className="rv">
+              <h3>Better performance</h3>
+              <p>Agents see their own results and get clear coaching on their calls, so they know what to work on next.</p>
+            </div>
+            <div className="rv rv2">
+              <h3>Reasons to stay</h3>
+              <p>Clear schedules, rewards for good work and an easy way to be heard. People stay where they feel looked after.</p>
+            </div>
+            <div className="rv rv3">
+              <h3>A steadier team for you</h3>
+              <p>When good people stay, your customers talk to someone who knows your business.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Team */}
       <section id="team" className="team">
         <div className="wrap">
@@ -584,6 +619,7 @@ export default function HomePage() {
             </address>
             <div className="foot-links foot-col">
               <a href="/tijuana-call-center">Tijuana call center &amp; BPO</a>
+              <a href="/technology">Technology</a>
               <a href="/opportunities">CAREERS</a>
               <a href="/privacy">Privacy notice</a>
             </div>

@@ -25,9 +25,6 @@ export default function TechnologyPage() {
       <main>
         <header className={styles.hero}>
           <div className="wrap">
-            <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-              <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Technology</span>
-            </nav>
             <p className="eyebrow">Our software suite</p>
             <h1>The software <span>behind our teams.</span></h1>
             <p className={styles.lead}>Tailor-made for our teams. And it keeps getting better.</p>

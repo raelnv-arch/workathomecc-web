@@ -227,7 +227,7 @@ export default function TijuanaCallCenterPage() {
             <div className="foot-links foot-col"><a href="/opportunities">Careers</a></div>
             <SocialLinks />
           </div>
-          <div className="foot-base"><span>© 2027 WORK AT HOME CALL CENTER</span><span>OPERATIONAL EXCELLENCE, DELIVERED REMOTELY</span></div>
+          <div className="foot-base"><span>© {new Date().getFullYear()} WORK AT HOME CALL CENTER</span><span>OPERATIONAL EXCELLENCE, DELIVERED REMOTELY</span></div>
         </div>
       </footer>
     </div>

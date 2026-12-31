@@ -626,7 +626,7 @@ export default function HomePage() {
             <SocialLinks />
           </div>
           <div className="foot-base">
-            <span>© 2027 WORK AT HOME CALL CENTER</span>
+            <span suppressHydrationWarning>© {new Date().getFullYear()} WORK AT HOME CALL CENTER</span>
             <span>OPERATIONAL EXCELLENCE, DELIVERED REMOTELY</span>
           </div>
         </div>
